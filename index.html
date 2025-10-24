@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulario</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Vue 3 (CDN) para el componente de total de usuarios -->
+  <script defer src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">Diseño Web II<span class="sep">•</span>2025</a>
+
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="links" id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#registro">Registro</a>
+      <a href="#lista">Usuarios</a>
+      <button id="mode" class="btn ghost" aria-label="Cambiar tema">☾</button>
+    </nav>
+  </header>
+
+  <!-- HERO / INICIO -->
+  <main id="inicio" class="hero">
+    <div class="blob" aria-hidden="true"></div>
+    <section class="hero-inner">
+      <p class="chip reveal">Edición 2025</p>
+      <h1 class="reveal">Prueba <em>final</em> con animaciones suaves</h1>
+      <p class="lead reveal">Un micro-sistema de registro de usuarios con validaciones en vivo, alertas elegantes y UI responsiva. Solo HTML/CSS/JS y un toque de Vue por CDN.</p>
+      <div class="actions reveal">
+        <a class="btn primary" href="#registro">Registrar usuario</a>
+        <a class="btn" href="#lista">Ver lista</a>
+      </div>
+
+      <!-- Marquee editorial -->
+      <div class="marquee" aria-hidden="true">
+        <span>Scroll reveal — Micro parallax — SweetAlert2 — Vue badge — Modo oscuro — Diseño 2025 —</span>
+        <span>Scroll reveal — Micro parallax — SweetAlert2 — Vue badge — Modo oscuro — Diseño 2025 —</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- REGISTRO -->
+  <section id="registro" class="wrap">
+    <div class="grid">
+      <article class="panel reveal parallax" data-parallax="0.08">
+        <h2>Registro de usuario</h2>
+        <p class="muted">Todos los campos son obligatorios. Validación en tiempo real sin recargar.</p>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ana Pérez" autocomplete="off" />
+            <small class="error" id="err-nombre"></small>
+          </div>
+
+          <div class="field">
+            <label for="correo">Correo</label>
+            <input id="correo" name="correo" type="email" placeholder="ana@mail.com" autocomplete="off" />
+            <small class="error" id="err-correo"></small>
+          </div>
+
+          <div class="field">
+            <label for="pass">Contraseña</label>
+            <input id="pass" name="pass" type="password" placeholder="mínimo 6 caracteres" />
+            <small class="error" id="err-pass"></small>
+          </div>
+
+          <div class="field">
+            <label for="pais">País</label>
+            <select id="pais" name="pais">
+              <option value="">Selecciona un país</option>
+              <option>Bolivia</option>
+              <option>Argentina</option>
+              <option>Uruguay</option>
+              <option>Chile</option>
+              <option>Perú</option>
+              <option>Paraguay</option>
+            </select>
+            <small class="error" id="err-pais"></small>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Registrar</button>
+            <button class="btn ghost" type="button" id="limpiar">Limpiar</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- KPI con Vue (Framework requerido): total de usuarios -->
+      <aside class="kpi reveal">
+        <div id="users-badge" class="kpi-card">
+          <h3>Total de usuarios</h3>
+          <p class="kpi-number">{{ total }}</p>
+          <p class="kpi-note">Se actualiza dinámicamente con cada registro.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- LISTA -->
+  <section id="lista" class="wrap">
+    <div class="panel reveal">
+      <h2>Usuarios registrados</h2>
+      <div class="table-wrap">
+        <table class="table" id="tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>País</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <!-- filas dinámicas -->
+          </tbody>
+        </table>
+      </div>
+      <div class="list-empty" id="vacio">
+        <p class="muted">Aún no hay registros. ¡Agrega el primero!</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>© 2025 Cristhian Moron Ojeda. Hecho con cariño, accesibilidad y buen diseño.</p>
+    <div class="social">
+      <a href="#inicio">Inicio</a>
+      <a href="#registro">Registro</a>
+      <a href="#lista">Usuarios</a>
+    </div>
+  </footer>
+
+  <script defer src="script.js"></script>
+</body>
+</html>
